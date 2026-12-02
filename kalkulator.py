@@ -1,23 +1,39 @@
-num1 = int(input("Skriv først nummer her eller 0 for å lukke programmet:"))
-action = input(("Skriv hva vil du gjøre her (+, -, :, *,)"))
-num2 = int(input("Skriv andre nummer her"))
-
-"""while True:
+while True:
     print("Kalkulator")
     print("Let's begin")
-    if num1 == 0:
+    num1 = input("Skriv først nummer her eller x for å lukke programmet: ")
+    if num1 == "x":
         print("Jobb er ferdig")
-        break"""
-
-if action == ":" and num2 == 0:
-    print("Kan ikke deles med null")
-elif action == "+":
-    print(num1 + num2)
-elif action == "-":
-    print(num1 - num2)
-elif action == ":":
-    print(num1 / num2)
-elif action == "*":
-    print(num1 * num2)
-else:
-    print("ukjent handling") 
+        break
+    action = input(("Skriv hva vil du gjøre her (+, -, :, *, **, %): "))
+    if action == "x":
+        print("Jobb er ferdig")
+        break
+    num2 = input("Skriv andre nummer her: ")
+    if num2 == "x":
+        print("Jobb er ferdig")
+        break
+    num1 = float(num1)
+    num2 = float(num2)
+    if num1 != float and num1 != "x":
+        print("ukjent value")
+        break
+    if num2 != float and num2 != "x":
+        print("ukjent value")
+        break
+    if action == ":" and num2 == 0:
+        print("Kan ikke deles med null")
+    elif action == "**":
+        print(num1, action, num2, "=", num1 ** num2)
+    elif action == "+":
+        print(num1, action, num2, "=", num1 + num2)
+    elif action == "-":
+        print(num1, action, num2, "=", num1 - num2)
+    elif action == ":":
+        print(num1, action, num2, "=", num1 / num2)
+    elif action == "*":
+        print(num1, action, num2, "=", num1 * num2)
+    elif action == "%":
+        print(num1, action, num2, "=", num1 / 100 * num2, "%")
+    else:
+        print("ukjent handling")
